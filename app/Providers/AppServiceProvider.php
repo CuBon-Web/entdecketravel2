@@ -36,6 +36,16 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        // Behind Cloudflare the origin sees plain HTTP, so url()/route() would
+        // produce http:// links (schema, canonical, sitemap). APP_URL decides the scheme.
+        if (stripos((string) config('app.url'), 'https://') === 0) {
+            \Illuminate\Support\Facades\URL::forceScheme('https');
+            // Pagination links (page=2...) are built from request()->url(), which is still http.
+            \Illuminate\Pagination\Paginator::currentPathResolver(function () {
+                return url(request()->getPathInfo());
+            });
+        }
+
         view()->composer('*', function ($view) 
         {
             if(Auth::guard('customer')->user() != null){

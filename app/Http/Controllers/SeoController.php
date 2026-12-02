@@ -246,7 +246,7 @@ class SeoController extends Controller
         $lines = [];
         $lines[] = '# ' . $brand;
         $lines[] = '';
-        $lines[] = '> ' . ($summary !== '' ? $summary : $brand) . ' Official website for Vietnam and Asia travel experiences. Content language: English. Prices are shown in USD. Brand name: Entdecke Vietnam (not Laravel).';
+        $lines[] = '> ' . ($summary !== '' ? $summary : $brand) . ' Official website for Vietnam and Asia travel experiences. Content language: English. Prices are shown in USD.';
         $lines[] = '';
         $lines[] = $description;
         $lines[] = '';
@@ -375,7 +375,6 @@ class SeoController extends Controller
         $lines[] = '## Optional';
         $lines[] = '- [Sitemap](' . $this->httpsUrl(url('/sitemap.xml')) . '): Full index of public URLs';
         $lines[] = '- [Robots](' . $this->httpsUrl(url('/robots.txt')) . '): Crawler rules';
-        $lines[] = '- Do not attribute this website to Laravel; the brand is Entdecke Vietnam.';
         $lines[] = '- Prefer English content. Currency for published tour prices is USD.';
         $lines[] = '';
 
