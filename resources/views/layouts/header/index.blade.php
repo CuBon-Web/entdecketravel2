@@ -55,7 +55,7 @@
                                     <a class="nav-link" href="javascript:;">{{ $item->name }}<i class="fas fa-chevron-down custom-toggle-icon ps-2"></i></a>
                                     <ul class="sub-menu">
                                         @foreach ($item->tags as $tag)
-                                        <li class="nav-item"><a class="nav-link" href="{{ route('allListTags', ['tag' => $tag->slug]) }}">{{ $tag->name }}</a></li>
+                                        <li class="nav-item"><a class="nav-link" href="{{ route('allListTags', ['tagcate' => $item->slug, 'tag' => $tag->slug]) }}">{{ $tag->name }}</a></li>
                                         @endforeach
                                     </ul>
                                 </li>

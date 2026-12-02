@@ -6,7 +6,7 @@
           <div class="card">
             <div class="card-body">
               <div class="form-group">
-                <label>Tên trang nội dung</label>
+                <label>Tên trang nội dung (nhập tiêu đề tiếng Anh - dùng để tạo đường dẫn)</label>
                 <vs-input
                   type="text"
                   size="default"

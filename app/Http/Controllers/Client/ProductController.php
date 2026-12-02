@@ -320,28 +320,52 @@ class ProductController extends Controller
         $data['content'] = $data['typetwo']->content;
         return view('product.list',$data);
     }
-    public function tag($tag, Request $request)
+    /**
+     * Tag list page: {tagcate}/{tag}.html
+     * If the first segment is not a tag group (or the tag is not in it),
+     * this is a normal category/type URL, so hand it to allListType.
+     */
+    public function tag($tagcate, $tag, Request $request)
     {
-            $product = Product::where('status',1)
-            ->whereJsonContains('tags', $tag)
+        $tagGroup = TagCate::where('slug', $tagcate)->first();
+        $tagModel = $tagGroup
+            ? Tags::where('slug', $tag)->where('cate_tag_id', $tagGroup->id)->first()
+            : null;
+
+        if (!$tagModel) {
+            return $this->allListType($tagcate, $tag, $request);
+        }
+
+        $product = Product::where('status',1)
+            ->whereJsonContains('tags', $tagModel->slug)
             ->select('id','category','name','discount','price','images','slug','cate_slug','type_slug','description','status_variant','variant','hang_muc','origin','thickness');
-            $data['list'] = $this->applyListFilters($request, $product)->paginate(12)->appends($request->query());
-            
-            $tag = Tags::where('slug',$tag)->first();
-            if (!$tag) {
-                abort(404);
-            }
-            $data['cateno'] = Category::where('id',$tag->cate_product_id)->first(['id','name','avatar','content','slug']);
-            // $cate_id = $data['cateno']->id;
-            // $data['cateid'] = $cate_id;
-            $data['title'] = $tag->name;
-            $data['content'] = $data['cateno']->content ?? 'none';
-            $data['bannerPage'] = $tag->image ?? '';
-            $data['cate_slug'] = $data['cateno']->slug ?? '';
-            $data['type_slug'] = '';
-            $data['type_two_slug'] = '';
-            $data['filter'] = TagCate::with(['tags'])->get();
+        $data['list'] = $this->applyListFilters($request, $product)->paginate(12)->appends($request->query());
+
+        $data['cateno'] = Category::where('id',$tagModel->cate_product_id)->first(['id','name','avatar','content','slug']);
+        $data['title'] = $tagModel->name;
+        $data['content'] = $data['cateno']->content ?? 'none';
+        $data['bannerPage'] = $tagModel->image ?? '';
+        $data['cate_slug'] = $data['cateno']->slug ?? '';
+        $data['type_slug'] = '';
+        $data['type_two_slug'] = '';
+        $data['filter'] = TagCate::with(['tags'])->get();
         return view('product.list',$data);
+    }
+
+    /**
+     * Old URL tag/{tag}.html: 301 to the canonical {tagcate}/{tag}.html.
+     * If no tag has this slug, treat it as a normal category/type URL.
+     */
+    public function legacyTag($tag, Request $request)
+    {
+        $tagModel = Tags::where('slug', $tag)->first();
+        $tagGroup = $tagModel ? TagCate::find($tagModel->cate_tag_id) : null;
+
+        if (!$tagGroup) {
+            return $this->allListType('tag', $tag, $request);
+        }
+
+        return redirect()->route('allListTags', ['tagcate' => $tagGroup->slug, 'tag' => $tagModel->slug], 301);
     }
     public function CateProList($cate)
     {

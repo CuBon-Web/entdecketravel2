@@ -48,7 +48,7 @@ class AppServiceProvider extends ServiceProvider
             $setting = Setting::first();
             $lang = Language::get();
             $cateServices = ServiceCate::where('status',1)->orderBy('id','ASC')->get();
-            $pageContent = PageContent::where(['language'=>$language_current,'status'=> 1])->get();
+            $pageContent = PageContent::localizedList();
             $categoryhome = Category::with([
                 'typeCate' => function ($query) {
                     $query->with(['typetwo'])->where('status',1)->orderBy('id','DESC')->select('cate_id','id', 'name','avatar','slug','cate_slug'); 

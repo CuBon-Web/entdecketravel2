@@ -11,8 +11,8 @@ class PageContentController extends Controller
 {
     public function detail($slug)
     {
-    	$language_current = Session::get('locale');
-    	$data['pagecontentdetail'] = PageContent::where(['language'=>$language_current,'slug'=>$slug])->first();
+        // Slug is shared by all languages; show the version for the current language.
+    	$data['pagecontentdetail'] = PageContent::findLocalizedBySlug($slug);
         if (!$data['pagecontentdetail']) {
             abort(404);
         }

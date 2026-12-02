@@ -39,7 +39,7 @@ Route::group(['namespace'=>'Client','middleware' => ['checkLanguage']], function
     Route::get('build-pc.html','BuildPcController@buildPc')->name('buildPc');
     
     Route::get('video-review.html','PageController@videoReview')->name('videoReview');
-    Route::get('page-content/{slug}.html','PageContentController@detail')->name('pagecontent');
+    Route::get('policy/{slug}.html','PageContentController@detail')->name('pagecontent');
     Route::get('service/{slug}.html','PageController@serviceList')->name('serviceList');
     Route::get('service/{danhmuc}/{slug}.html','PageController@serviceDetail')->name('serviceDetail');
     Route::get('about.html','PageController@aboutUs')->name('aboutUs');  
@@ -108,9 +108,12 @@ Route::group(['namespace'=>'Client','middleware' => ['checkLanguage']], function
     Route::post('book-tour','ProductController@postBookTour')->name('postBookTour');
     Route::get('destination.html','ProductController@Destination')->name('destination');
     Route::get('san-pham-noi-bat.html','ProductController@flashSale')->name('flashSale');
-    Route::get('tag/{tag}.html','ProductController@tag')->name('allListTags');
-    Route::get('tour-detail/{cate}/{type}/{id}.html','ProductController@detail_product')->name('detailProduct');
+    // Old tag URL (tag/{tag}.html) -> 301 to {tagcate}/{tag}.html
+    Route::get('tag/{tag}.html','ProductController@legacyTag')->name('legacyTag');
+    Route::get('tour/{cate}/{type}/{id}.html','ProductController@detail_product')->name('detailProduct');
     Route::get('{danhmuc}.html','ProductController@allListCate')->name('allListProCate');
+    // Tag list: {tagcate}/{tag}.html. Falls back to allListType when it is not a tag URL.
+    Route::get('{tagcate}/{tag}.html','ProductController@tag')->name('allListTags');
     Route::get('{danhmuc}/{loaidanhmuc}.html','ProductController@allListType')->name('allListType');
     Route::get('{danhmuc}/{loaidanhmuc}/{loai2}.html','ProductController@allListTypeTwo')->name('allListTypeTwo');
     Route::post('san-pham/compare','ProductController@compare')->name('compareProduct');

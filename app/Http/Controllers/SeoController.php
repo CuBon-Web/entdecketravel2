@@ -129,14 +129,18 @@ class SeoController extends Controller
 
         // Tags / themed tour lists
         $tags = Tags::query()
+            ->with('cateTag:id,slug')
             ->where('status', 1)
             ->whereNotNull('slug')
             ->where('slug', '<>', '')
             ->whereRaw('CHAR_LENGTH(slug) > 1')
-            ->get(['slug', 'updated_at']);
+            ->get(['id', 'slug', 'cate_tag_id', 'updated_at']);
 
         foreach ($tags as $tag) {
-            $add(route('allListTags', ['tag' => $tag->slug]), $tag->updated_at, 'weekly', '0.6');
+            if (!$tag->cateTag) {
+                continue;
+            }
+            $add(route('allListTags', ['tagcate' => $tag->cateTag->slug, 'tag' => $tag->slug]), $tag->updated_at, 'weekly', '0.6');
         }
 
         // Tour detail pages
