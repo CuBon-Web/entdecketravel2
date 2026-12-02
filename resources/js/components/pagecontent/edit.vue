@@ -6,7 +6,7 @@
           <div class="card">
             <div class="card-body">
               <div class="form-group">
-                <label>Tên trang nội dung<span v-if="objData.language && objData.language.toLowerCase().indexOf('en') === 0"> (tiêu đề tiếng Anh - đổi sẽ cập nhật đường dẫn, tự tạo 301)</span></label>
+                <label>Tên trang nội dung (nhập tiêu đề tiếng Anh, không dấu - đổi tiêu đề sẽ cập nhật đường dẫn và tự tạo 301)</label>
                 <vs-input
                   type="text"
                   size="default"

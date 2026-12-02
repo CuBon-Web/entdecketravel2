@@ -328673,15 +328673,9 @@ var render = function() {
                 { staticClass: "form-group" },
                 [
                   _c("label", [
-                    _vm._v("Tên trang nội dung"),
-                    _vm.objData.language &&
-                    _vm.objData.language.toLowerCase().indexOf("en") === 0
-                      ? _c("span", [
-                          _vm._v(
-                            " (tiêu đề tiếng Anh - đổi sẽ cập nhật đường dẫn, tự tạo 301)"
-                          )
-                        ])
-                      : _vm._e()
+                    _vm._v(
+                      "Tên trang nội dung (nhập tiêu đề tiếng Anh, không dấu - đổi tiêu đề sẽ cập nhật đường dẫn và tự tạo 301)"
+                    )
                   ]),
                   _vm._v(" "),
                   _c("vs-input", {

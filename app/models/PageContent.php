@@ -38,6 +38,18 @@ class PageContent extends Model
     }
 
     /**
+     * True when the title has no Vietnamese diacritics (treated as an English title).
+     */
+    public static function isEnglishTitle($title)
+    {
+        $title = trim((string) $title);
+        if ($title === '') {
+            return false;
+        }
+        return !preg_match('/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/iu', $title);
+    }
+
+    /**
      * Pick one language version out of the rows of a single page (quiz_id).
      * Order: exact code, same base language (en / en-US), vi, any English, first row.
      */
@@ -180,16 +192,19 @@ class PageContent extends Model
             $query->description = $request->description;
 
             // Slug comes from the English title and is shared by all languages.
+            // A title counts as English when it has no Vietnamese diacritics, whichever
+            // language row is being edited (the CRM list edits the default row).
             $currentSlug = $this->groupSlug($quiz_id);
-            if (self::isEnglish($language)) {
+            $regenerate = self::isEnglishTitle($request->title) || $currentSlug === '';
+            if ($regenerate) {
                 $slug = $this->makeUniqueSlug($request->title, $quiz_id, $currentSlug);
             } else {
-                $slug = $currentSlug !== '' ? $currentSlug : $this->makeUniqueSlug($request->title, $quiz_id);
+                $slug = $currentSlug;
             }
             $query->slug = $slug;
             $query->save();
 
-            if (self::isEnglish($language)) {
+            if ($regenerate) {
                 $this->syncGroupSlug($quiz_id, $slug);
             }
         }else{
